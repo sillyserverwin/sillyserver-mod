@@ -1,1 +1,2 @@
-To update this mod, update the versions in gradle.properties and gradle-wrapper.properties. Look for Fabric Properties, Mod Properties, and Dependencies in gradle.properties. Update gradle version in gradle-wrapper.properties.
+To update this mod, update the versions in gradle.properties and gradle-wrapper.properties. Then update the Minecraft version in /src/main/resources/fabric.mod.json. 
+Look for Fabric Properties, Mod Properties, and Dependencies in gradle.properties. Update gradle version in gradle-wrapper.properties.

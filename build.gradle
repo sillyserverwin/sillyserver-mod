@@ -41,7 +41,7 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	
-    include(implementation('net.kyori:adventure-platform-fabric:7.2.0'))
+    include(implementation('net.kyori:adventure-platform-fabric:7.3.0'))
     implementation 'net.kyori:adventure-text-minimessage:5.2.0'
 }
 

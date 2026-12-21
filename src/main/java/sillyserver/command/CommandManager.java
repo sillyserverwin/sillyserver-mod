@@ -91,6 +91,7 @@ public class CommandManager {
                     return 1;
                 }))
                 .then(Commands.literal("preview")
+                // There's a problem below with the StringArgumentType thing below according to server logs, but I don't know how to fix.
                         .then(Commands.argument("rank", StringArgumentType.word())
                                 .suggests(new RankSuggestionProvider()).executes(context -> {
                                     if (!context.getSource().isPlayer()) {

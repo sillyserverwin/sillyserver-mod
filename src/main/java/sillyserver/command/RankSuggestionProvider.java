@@ -1,23 +1,14 @@
 package sillyserver.command;
 
-import com.mojang.brigadier.context.CommandContext;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
-import com.mojang.brigadier.suggestion.Suggestions;
-import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import sillyserver.Sillyserver;
 
-import java.util.Collection;
-import java.util.concurrent.CompletableFuture;
-
-public class RankSuggestionProvider implements SuggestionProvider<CommandSourceStack> {
-    @Override
-    public CompletableFuture<Suggestions> getSuggestions(CommandContext<CommandSourceStack> commandContext, SuggestionsBuilder suggestionsBuilder) throws CommandSyntaxException {
-        Collection<String> rankNames = Sillyserver.RANKS.keySet();
-
-        rankNames.forEach(suggestionsBuilder::suggest);
-
-        return suggestionsBuilder.buildFuture();
-    }
+public class RankSuggestionProvider {
+    public static final SuggestionProvider<CommandSourceStack> RANKS = SuggestionProviders.serverOnly((server, ctx, builder) ->
+            SuggestionContext.suggest(Sillyserver.RANKS.keySet().stream(), builder));
+    
+    private RankSuggestionProvider() {}
 }

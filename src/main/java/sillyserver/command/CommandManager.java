@@ -1,7 +1,7 @@
 package sillyserver.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -91,9 +91,8 @@ public class CommandManager {
                     return 1;
                 }))
                 .then(Commands.literal("preview")
-                // There's a problem below with the StringArgumentType thing below according to server logs, but I don't know how to fix.
-                        .then(Commands.argument("rank", StringArgumentType.word())
-                                .suggests(new RankSuggestionProvider()).executes(context -> {
+                        .then(Commands.argument("rank", StringArgument.word())
+                                .suggests(RankSuggestionProvider.RANKS).executes(context -> {
                                     if (!context.getSource().isPlayer()) {
                                         context.getSource().sendFailure(Component.literal("Only players can use this command"));
                                         return 0;
@@ -102,7 +101,7 @@ public class CommandManager {
                                     Player  player = context.getSource().getPlayer();
                                     if (player == null) return 0;
 
-                                    String rankId = StringArgumentType.getString(context, "rank");
+                                    String rankId = StringArgument.getString(context, "rank");
                                     Rank rank = Sillyserver.RANKS.get(rankId);
                                     if (rank == null) {
                                         context.getSource().sendFailure(Component.literal("Rank not found"));
